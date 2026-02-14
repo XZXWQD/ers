@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Переход в Telegram</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+
+body{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        radial-gradient(900px 500px at 50% 20%, #1a2236 0%, #0b0f18 40%, #05070c 100%);
+    color:white;
+    overflow:hidden;
+}
+
+/* карточка */
+.card{
+    background:linear-gradient(180deg,#121520,#0c0f17);
+    padding:70px 60px;
+    border-radius:30px;
+    width:92%;
+    max-width:720px;
+    text-align:center;
+    box-shadow:
+        0 50px 120px rgba(0,0,0,0.9),
+        inset 0 0 0 1px rgba(255,255,255,0.05);
+    animation:fade .9s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(25px) scale(.98);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+}
+
+h1{
+    font-size:50px;
+    font-weight:600;
+    margin-bottom:22px;
+}
+
+p{
+    font-size:22px;
+    font-weight:300;
+    line-height:1.6;
+    color:rgba(255,255,255,.75);
+    margin-bottom:50px;
+}
+
+/* кнопка */
+.btn{
+    display:inline-block;
+    background:linear-gradient(180deg,#32b0ff,#1b8ed1);
+    color:white;
+    text-decoration:none;
+    padding:22px 56px;
+    border-radius:20px;
+    font-size:26px;
+    font-weight:600;
+    box-shadow:
+        0 15px 40px rgba(40,140,255,.45),
+        inset 0 1px 0 rgba(255,255,255,.35);
+    animation:pulse 2s infinite;
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.03);
+    animation:none;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(50,170,255,.5);}
+    70%{box-shadow:0 0 0 22px rgba(50,170,255,0);}
+    100%{box-shadow:0 0 0 0 rgba(50,170,255,0);}
+}
+
+/* мобилки */
+@media(max-width:520px){
+    .card{padding:50px 28px;}
+    h1{font-size:36px;}
+    p{font-size:18px;}
+    .btn{font-size:20px;padding:18px 38px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Привет! 👋</h1>
+
+    <p>
+       Это оффициальный сайт! Сейчас произойдёт переход в наш Telegram с тем самым.<br>
+        Если этого не случилось — нажми кнопку ниже.
+    </p>
+
+    <a class="btn" id="tgbtn" href="https://t.me/+I7QtnRhKEboxOGU5">
+        Перейти в Telegram
+    </a>
+</div>
+
+<script>
+// авто переход через 10 секунды
+setTimeout(()=>{
+    window.location.href="https://t.me/+I7QtnRhKEboxOGU5";
+},2500);
+</script>
+
+</body>
+</html>
